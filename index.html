@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><title>منوی مانچی | MANCHI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand">MANCHI<span>✦</span></div><div class="sub">FAST FOOD · BUEIN ZAHRA</div><div class="tag">حال و هوا رو مزه کن</div></header>
+<main>
+  <section class="intro"><div><small>WELCOME TO</small><h1>منوی مانچی</h1><p>طعم خوب، حال خوب.</p></div><button id="adminOpen" class="outline">مدیریت</button></section>
+  <div id="status" class="status">در حال دریافت منو…</div>
+  <div class="search"><input id="search" type="search" placeholder="جست‌وجوی غذا…"></div>
+  <nav id="categories" class="categories"></nav>
+  <section id="menu" class="menu"></section>
+</main>
+<footer>MANCHI FAST FOOD <span>·</span> BUEIN ZAHRA</footer>
+<div id="adminModal" class="modal hidden"><div class="panel"><button id="closeAdmin" class="close">×</button><h2>پنل مدیریت مانچی</h2>
+  <div id="loginBox"><p>ورود مدیر</p><label>ایمیل مدیر<input id="email" type="email" autocomplete="username"></label><label>رمز عبور<input id="password" type="password" autocomplete="current-password"></label><button id="login" class="primary">ورود</button><div id="loginError" class="error"></div></div>
+  <div id="adminBox" class="hidden"><div class="adminHead"><span id="who"></span><button id="logout" class="outline">خروج</button></div>
+    <div class="adminActions"><button id="seed" class="primary">بارگذاری منوی اولیه مانچی</button><button id="add" class="outline">افزودن محصول</button></div>
+    <p class="hint">بارگذاری منوی اولیه فقط وقتی مجموعه محصولات خالی است انجام می‌شود. قیمت‌ها خالی می‌مانند.</p>
+    <div id="adminList"></div>
+  </div>
+</div></div>
+<div id="editModal" class="modal hidden"><div class="panel"><button id="closeEdit" class="close">×</button><h2 id="editTitle">محصول</h2>
+<label>نام محصول<input id="pName"></label><label>دسته‌بندی<select id="pCategory"></select></label><label>توضیحات<textarea id="pDesc" rows="3"></textarea></label><label>قیمت (تومان)<input id="pPrice" type="number" min="0"></label><label>قیمت نفر دوم (در صورت نیاز)<input id="pSecond" type="number" min="0"></label><label class="check"><input id="pActive" type="checkbox"> نمایش در منوی مشتری</label>
+<div class="adminActions"><button id="saveProduct" class="primary">ذخیره</button><button id="deleteProduct" class="danger">حذف محصول</button></div><div id="saveError" class="error"></div>
+</div></div>
+<script type="module" src="app.js"></script>
+</body></html>
