@@ -21,7 +21,32 @@ const categoryPhotos={
 };
 function productPhoto(p){return p.image||categoryPhotos[p.category]||categoryPhotos['پیش غذا'];}
 function money(v){return v==null||v===''?'':Number(v).toLocaleString('fa-IR')+' تومان'}
-function render(){const nav=$('categories');nav.innerHTML='';['همه',...categories].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=selected===c?'active':'';b.onclick=()=>{selected=c;render()};nav.append(b)});const q=$('search').value.trim().toLowerCase();const visible=products.filter(p=>p.active!==false&&(selected==='همه'||p.category===selected)&&(`${p.name} ${p.description||''} ${p.group||''}`).toLowerCase().includes(q));const root=$('menu');root.innerHTML='';let last='';visible.forEach(p=>{const g=p.category+(p.group?' · '+p.group:'');if(g!==last){const h=document.createElement('h2');h.className='groupTitle';h.textContent=g;root.append(h);last=g}const row=document.createElement('article');row.className='item';const info=document.createElement('div');const h=document.createElement('h3');h.textContent=p.name;const d=document.createElement('p');d.textContent=p.description||'';info.append(h,d);const price=document.createElement('div');price.className='price';price.textContent=money(p.price)||(p.secondPrice!=null?money(p.secondPrice):'');row.append(info,price);root.append(row)});if(!visible.length)root.innerHTML='<div class="empty">محصولی برای نمایش پیدا نشد.</div>';}
+function render(){const nav=$('categories');nav.innerHTML='';['همه',...categories].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=selected===c?'active':'';b.onclick=()=>{selected=c;render()};nav.append(b)});const q=$('search').value.trim().toLowerCase();const visible=products.filter(p=>p.active!==false&&(selected==='همه'||p.category===selected)&&(`${p.name} ${p.description||''} ${p.group||''}`).toLowerCase().includes(q));const root=$('menu');root.innerHTML='';let last='';visible.forEach(p=>{const g=p.category+(p.group?' · '+p.group:'');if(g!==last){const h=document.createElement('h2');h.className='groupTitle';h.textContent=g;root.append(h);last=g}const row=document.createElement('article');
+row.className='item';
+
+const photo=document.createElement('img');
+photo.className='itemPhoto';
+photo.src=productPhoto(p);
+photo.alt=p.name;
+photo.loading='lazy';
+
+const info=document.createElement('div');
+info.className='itemInfo';
+
+const h=document.createElement('h3');
+h.textContent=p.name;
+
+const d=document.createElement('p');
+d.textContent=p.description||'';
+
+info.append(h,d);
+
+const price=document.createElement('div');
+price.className='price';
+price.textContent=money(p.price)||(p.secondPrice!=null?money(p.secondPrice):'');
+
+row.append(photo,info,price);
+root.append(row);const info=document.createElement('div');const h=document.createElement('h3');h.textContent=p.name;const d=document.createElement('p');d.textContent=p.description||'';info.append(h,d);const price=document.createElement('div');price.className='price';price.textContent=money(p.price)||(p.secondPrice!=null?money(p.secondPrice):'');row.append(info,price);root.append(row)});if(!visible.length)root.innerHTML='<div class="empty">محصولی برای نمایش پیدا نشد.</div>';}
 $('search').addEventListener('input',render);$('adminOpen').onclick=()=>{$('adminModal').classList.remove('hidden')};$('closeAdmin').onclick=()=>$('adminModal').classList.add('hidden');$('closeEdit').onclick=()=>$('editModal').classList.add('hidden');
 $('login').onclick=async()=>{ $('loginError').textContent='';try{const email=$('email').value.trim();if(email.toLowerCase()!==ADMIN_EMAIL.toLowerCase())throw new Error('این ایمیل، ایمیل مدیر تعریف‌شده نیست.');await signInWithEmailAndPassword(auth,email,$('password').value);}catch(e){$('loginError').textContent='ورود ناموفق: '+e.message}};
 $('logout').onclick=()=>signOut(auth);$('seed').onclick=async()=>{try{const snap=await getDocs(collection(db,'products'));if(!snap.empty){alert('مجموعه محصولات خالی نیست؛ برای جلوگیری از تکرار، بارگذاری انجام نشد.');return}for(let i=0;i<seedProducts.length;i+=450){const batch=writeBatch(db);seedProducts.slice(i,i+450).forEach(p=>batch.set(doc(db,'products',p.id),p));await batch.commit()}alert('منوی اولیه مانچی بارگذاری شد.')}catch(e){alert('خطا: '+e.message)}};
